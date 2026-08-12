@@ -1,0 +1,64 @@
+:root {
+  --color-bg: #0b0a08;
+  --color-bg-secondary: #15110d;
+  --color-coffee-brown: #2a1c14;
+  --color-accent: #6f4e37;
+  --color-gold: #c6a47c;
+  --color-cream: #f1e7d8;
+
+  --color-text: var(--color-cream);
+  --color-text-muted: rgba(241, 231, 216, 0.56);
+  --color-text-faint: rgba(241, 231, 216, 0.32);
+  --color-border: rgba(198, 164, 124, 0.18);
+
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --container-pad: clamp(1.5rem, 5vw, 5rem);
+  --nav-height: 88px;
+
+  --z-cursor: 900;
+  --z-nav: 800;
+  --z-progress: 850;
+  --z-veil: 700;
+  --z-preloader: 1000;
+  --z-content: 10;
+}
+
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-laptop: 1024px;
+$bp-desktop: 1440px;
+
+@mixin mobile {
+  @media (max-width: #{$bp-tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin laptop-up {
+  @media (min-width: #{$bp-laptop}) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

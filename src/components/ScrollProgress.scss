@@ -1,0 +1,19 @@
+@use "../styles/variables" as *;
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: var(--z-progress);
+  background: transparent;
+
+  &__bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+}

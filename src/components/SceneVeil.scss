@@ -1,0 +1,8 @@
+.scene-veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-veil);
+  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+}

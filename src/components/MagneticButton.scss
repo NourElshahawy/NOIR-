@@ -1,0 +1,40 @@
+@use "../styles/variables" as *;
+
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2.4rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-gold);
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease-cinematic);
+    z-index: -1;
+  }
+
+  &:hover {
+    color: var(--color-bg);
+
+    &::before {
+      transform: translateY(0%);
+    }
+  }
+
+  &__label {
+    pointer-events: none;
+  }
+}

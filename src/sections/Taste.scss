@@ -1,0 +1,131 @@
+@use "../styles/variables" as *;
+
+.taste {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__bg {
+    position: absolute;
+    inset: -5%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    filter: saturate(0.6) brightness(0.4) blur(3px);
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 55% at 50% 50%, rgba(11, 10, 8, 0.2), var(--color-bg) 100%);
+  }
+
+  &__label {
+    position: absolute;
+    top: clamp(6rem, 12vh, 8rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+
+    h2 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: var(--color-cream);
+    }
+  }
+
+  &__index {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    color: var(--color-gold);
+  }
+
+  &__line {
+    position: absolute;
+    top: calc(clamp(6rem, 12vh, 8rem) + 5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    color: var(--color-text-muted);
+  }
+
+  &__stage {
+    position: relative;
+    z-index: 1;
+    width: min(90vw, 700px);
+    height: min(70vh, 560px);
+  }
+
+  &__cup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(34vw, 280px);
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.7));
+  }
+
+  &__words {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__word {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.6vw, 2rem);
+    letter-spacing: 0.08em;
+    color: var(--color-gold);
+
+    &--top-left {
+      top: 14%;
+      left: 8%;
+    }
+
+    &--top-right {
+      top: 14%;
+      right: 8%;
+    }
+
+    &--bottom-center {
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &--mid-left {
+      top: 50%;
+      left: 4%;
+      transform: translateY(-50%);
+    }
+
+    &--mid-right {
+      top: 50%;
+      right: 4%;
+      transform: translateY(-50%);
+    }
+  }
+
+  @include mobile {
+    &__word {
+      font-size: 1rem;
+    }
+
+    &__cup {
+      width: 46vw;
+    }
+
+    &__label {
+      top: clamp(5.5rem, 14vh, 7rem);
+    }
+  }
+}

@@ -1,0 +1,106 @@
+@use "../styles/variables" as *;
+
+.grind {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 60% at 50% 40%, var(--color-coffee-brown), var(--color-bg) 75%);
+    opacity: 0.5;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--color-bg) 0%, transparent 30%, var(--color-bg) 100%);
+  }
+
+  &__label {
+    position: absolute;
+    top: clamp(6rem, 12vh, 8rem);
+    left: var(--container-pad);
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+
+    h2 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: var(--color-cream);
+    }
+  }
+
+  &__index {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    color: var(--color-gold);
+  }
+
+  &__line {
+    position: absolute;
+    bottom: clamp(6rem, 14vh, 9rem);
+    left: var(--container-pad);
+    z-index: 2;
+    max-width: 320px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    color: var(--color-text-muted);
+  }
+
+  &__stage {
+    position: relative;
+    z-index: 1;
+    width: min(60vw, 560px);
+    height: min(60vh, 520px);
+  }
+
+  &__bean {
+    position: absolute;
+    top: 44%;
+    left: 46%;
+    width: 46px;
+    height: 32px;
+    margin: -16px 0 0 -23px;
+    border-radius: 50% / 60%;
+    background: linear-gradient(135deg, #6a4326, #24160d 70%);
+    box-shadow: inset 1px 1px 3px rgba(198, 164, 124, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  &__particle {
+    position: absolute;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #5a3a24, #201209);
+  }
+
+  &__pile {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    width: 60%;
+    height: 14%;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #2a1c14, rgba(21, 17, 13, 0) 90%);
+    filter: blur(1px);
+  }
+
+  @include mobile {
+    &__stage {
+      width: 80vw;
+      height: 46vh;
+    }
+
+    &__label {
+      top: clamp(5.5rem, 14vh, 7rem);
+    }
+  }
+}
